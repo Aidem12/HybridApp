@@ -1,0 +1,573 @@
+/* ================================================
+   TEMA Y COLORES
+   ================================================ */
+
+:root {
+    --md-primary: #6b7280;
+    --md-secondary: #374151;
+    --md-tertiary: #4b5563;
+    --md-error: #dc2626;
+    --md-background: #0f172a;
+    --md-surface: #1e293b;
+    --md-surface-light: #334155;
+    --md-on-surface: #e2e8f0;
+    --md-outline: #475569;
+    --md-accent: #38bdf8;
+    --md-border-radius: 12px;
+    --md-transition: 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* ================================================
+   CONFIGURACIÓN BASE
+   ================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--md-background);
+    color: var(--md-on-surface);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+}
+
+/* Barra de decoración superior */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #38bdf8 0%, #64748b 50%, #475569 100%);
+    z-index: 1000;
+}
+
+/* ================================================
+   CONTENEDOR PRINCIPAL
+   ================================================ */
+
+.envolturaApp {
+    max-width: 430px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Alineación especial para formulario */
+.envolturaApp:has(#activity2.active) {
+    justify-content: flex-start;
+    padding-top: 40px;
+}
+
+/* ================================================
+   ANIMACIONES
+   ================================================ */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================================
+   DISEÑO DE VENTANAS (ACTIVITY)
+   ================================================ */
+
+.activity {
+    display: none;
+    background: var(--md-surface);
+    border-radius: var(--md-border-radius);
+    border: 1px solid var(--md-outline);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    padding: 24px;
+    transition: box-shadow var(--md-transition), 
+                transform var(--md-transition);
+    animation: slideIn 0.4s var(--md-transition);
+}
+
+/* Centrar ventanas 1 y 3 */
+#activity1.active,
+#activity3.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    max-width: 320px;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 40px 32px;
+}
+
+/* Centrar título en activity1 */
+#activity1.active h1 {
+    text-align: center;
+}
+
+/* Formulario en ventana 2 */
+#activity2.active {
+    display: block;
+    min-height: auto;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 120px;
+}
+
+/* Efecto al pasar mouse */
+.activity:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+/* ================================================
+   ETIQUETAS INDICADORAS
+   ================================================ */
+
+.badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #475569, #334155) !important;
+    color: #e2e8f0 !important;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px !important;
+    border-radius: 20px !important;
+    border: 1px solid #64748b !important;
+    margin-bottom: 16px !important;
+    letter-spacing: 0.5px;
+}
+
+/* ================================================
+   TIPOGRAFÍA Y TEXTOS
+   ================================================ */
+
+h1, h2 {
+    color: #ffffff !important;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+}
+
+h1.h3, h1.h4,
+h2.h3, h2.h4 {
+    color: #ffffff !important;
+}
+
+.h3, .h4 {
+    color: #ffffff !important;
+}
+
+p {
+    font-size: 14px;
+    line-height: 20px;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+p strong {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* ================================================
+   ESTILOS DE FORMULARIO
+   ================================================ */
+
+/* Etiquetas de campos */
+.form-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #cbd5e1;
+    text-transform: uppercase;
+    margin-bottom: 8px !important;
+}
+
+/* Campos de entrada */
+.form-control,
+.form-select {
+    border: 1px solid var(--md-outline);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    transition: border-color var(--md-transition), 
+                box-shadow var(--md-transition);
+    background: var(--md-surface-light);
+    color: #e2e8f0;
+}
+
+/* Enfoque en campos */
+.form-control:focus,
+.form-select:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    background: #334155;
+    color: #e2e8f0;
+}
+
+/* Campo válido (verde) */
+.form-control.is-valid {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, 0.05);
+}
+
+/* Campo inválido (rojo) */
+.form-control.is-invalid {
+    border-color: var(--md-error);
+    background: rgba(220, 38, 38, 0.05);
+}
+
+/* Texto de ayuda */
+.form-text {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 6px;
+}
+
+/* Mensaje de error */
+.invalid-feedback {
+    font-size: 12px;
+    color: #ff6b5b;
+    display: none;
+    margin-top: 4px;
+}
+
+.form-control.is-invalid ~ .invalid-feedback,
+.form-control.is-invalid ~ .input-group ~ .invalid-feedback {
+    display: block;
+}
+
+/* Grupo de inputs */
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.input-group .form-control {
+    flex: 1;
+}
+
+/* ================================================
+   ESTILOS DE BOTONES
+   ================================================ */
+
+/* Botón base */
+.btn {
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 24px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--md-transition);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Botón principal (gris) */
+.btn-primary {
+    background: #475569;
+    color: #e2e8f0;
+    border: 1px solid #64748b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:hover {
+    background: #64748b;
+    border-color: #94a3b8;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+    transform: translateY(-2px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Botón de éxito (verde) */
+.btn-success {
+    background: #064e3b;
+    color: #e2e8f0;
+    border: 1px solid #059669;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn-success:hover {
+    background: #047857;
+    border-color: #10b981;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Botón de contorno (secundario) */
+.btn-outline-secondary {
+    border: 1px solid var(--md-outline);
+    color: #cbd5e1;
+    background: transparent;
+}
+
+.btn-outline-secondary:hover {
+    background: #334155;
+    border-color: #64748b;
+    color: #e2e8f0;
+}
+
+/* Efecto de onda al presionar */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.btn:active::before {
+    animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+    to {
+        width: 300px;
+        height: 300px;
+        opacity: 0;
+    }
+}
+
+@keyframes rippleAnimation {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Grupo de botones */
+.d-flex.gap-2 {
+    gap: 12px !important;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-top: 16px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ================================================
+   ELEMENTOS MULTIMEDIA (FOTOS Y VIDEOS)
+   ================================================ */
+
+/* Contenedor de videos y fotos */
+#previewFoto,
+#webcamPreview {
+    max-height: 300px;
+    width: 100%;
+    object-fit: contain;
+    border-radius: var(--md-border-radius);
+    border: 1px solid var(--md-outline);
+    background: #0f172a;
+    display: none;
+}
+
+#previewFoto.d-none,
+#webcamPreview.d-none {
+    display: none !important;
+}
+
+#previewFoto:not(.d-none),
+#webcamPreview:not(.d-none) {
+    display: block !important;
+    animation: fadeInImage 0.4s ease-out;
+}
+
+@keyframes fadeInImage {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ================================================
+   TEXTO DE ESTADO (MENSAJES)
+   ================================================ */
+
+/* Mensaje de estado de la cámara */
+#cameraStatus {
+    font-size: 13px;
+    color: #94a3b8;
+    font-style: italic;
+    padding: 12px 16px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid #38bdf8;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+/* ================================================
+   ESTILOS DEL MODAL
+   ================================================ */
+
+/* Contenedor del modal */
+.modal-content {
+    border: none;
+    border-radius: var(--md-border-radius);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    background: var(--md-surface);
+}
+
+/* Encabezado del modal */
+.modal-header {
+    border-bottom: 1px solid var(--md-outline);
+    padding: 24px;
+}
+
+.modal-title {
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+/* Cuerpo del modal */
+.modal-body {
+    padding: 24px;
+}
+
+/* Texto mostrando datos (formato monoespaciado) */
+#modalDataText {
+    font-size: 13px;
+    line-height: 20px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: #0f172a;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--md-outline);
+    color: #cbd5e1;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+/* Pie del modal (botones) */
+.modal-footer {
+    border-top: 1px solid var(--md-outline);
+    padding: 16px 24px;
+    background: #334155;
+}
+
+/* ================================================
+   DISEÑO RESPONSIVO (MÓVILES Y TABLETS)
+   ================================================ */
+
+/* Dispositivos de 576px o menores */
+@media (max-width: 576px) {
+    .app-wrapper {
+        padding: 16px 12px;
+        max-width: 100%;
+    }
+
+    .activity {
+        padding: 20px 16px;
+        border-radius: 16px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    #activity2.active {
+        padding-bottom: 140px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .btn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    .d-flex.gap-2 {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .d-flex.gap-2 .btn {
+        width: 100%;
+    }
+
+    .form-control {
+        padding: 11px 12px;
+        font-size: 16px;
+    }
+
+    .badge {
+        font-size: 10px;
+        padding: 5px 10px !important;
+    }
+}
+
+/* Dispositivos muy pequeños (360px o menores) */
+@media (max-width: 360px) {
+    .app-wrapper {
+        padding: 12px 8px;
+    }
+
+    .activity {
+        padding: 16px 12px;
+    }
+
+    #activity2.active {
+        padding-bottom: 150px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    p {
+        font-size: 13px;
+    }
+
+    .btn {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .d-flex.gap-2 .btn {
+        width: 100%;
+    }
+}
