@@ -1,6 +1,4 @@
-/* ================================================
-   TEMA Y COLORES
-   ================================================ */
+/* EMA Y COLORES*/
 
 :root {
     --md-primary: #6b7280;
@@ -17,9 +15,7 @@
     --md-transition: 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
 }
 
-/* ================================================
-   CONFIGURACIÓN BASE
-   ================================================ */
+/* CONFIGURACIÓN BASE */
 
 * {
     margin: 0;
@@ -47,9 +43,7 @@ body::before {
     z-index: 1000;
 }
 
-/* ================================================
-   CONTENEDOR PRINCIPAL
-   ================================================ */
+/* CONTENEDOR PRINCIPAL*/
 
 .envolturaApp {
     max-width: 430px;
@@ -70,9 +64,7 @@ body::before {
     padding-top: 40px;
 }
 
-/* ================================================
-   ANIMACIONES
-   ================================================ */
+/* ANIMACIONES*/
 
 @keyframes slideIn {
     from {
@@ -85,9 +77,7 @@ body::before {
     }
 }
 
-/* ================================================
-   DISEÑO DE VENTANAS (ACTIVITY)
-   ================================================ */
+/* DISEÑO DEACTIVITYS */
 
 .activity {
     display: none;
@@ -135,9 +125,7 @@ body::before {
     transform: translateY(-2px);
 }
 
-/* ================================================
-   ETIQUETAS INDICADORAS
-   ================================================ */
+/*ETIQUETAS INDICADORAS */
 
 .badge {
     display: inline-block;
@@ -152,9 +140,7 @@ body::before {
     letter-spacing: 0.5px;
 }
 
-/* ================================================
-   TIPOGRAFÍA Y TEXTOS
-   ================================================ */
+/* TIPOGRAFÍA TEXTOS*/
 
 h1, h2 {
     color: #ffffff !important;
@@ -184,9 +170,7 @@ p strong {
     color: #ffffff;
 }
 
-/* ================================================
-   ESTILOS DE FORMULARIO
-   ================================================ */
+/* ESTILOS DE FORMULARIO*/
 
 /* Etiquetas de campos */
 .form-label {
@@ -262,9 +246,7 @@ p strong {
     flex: 1;
 }
 
-/* ================================================
-   ESTILOS DE BOTONES
-   ================================================ */
+/* ESTILOS DE BOTONES*/
 
 /* Botón base */
 .btn {
@@ -383,9 +365,7 @@ p strong {
     flex-wrap: wrap;
 }
 
-/* ================================================
-   ELEMENTOS MULTIMEDIA (FOTOS Y VIDEOS)
-   ================================================ */
+/* ELEMENTOS MULTIMEDIA */
 
 /* Contenedor de videos y fotos */
 #previewFoto,
@@ -421,9 +401,7 @@ p strong {
     }
 }
 
-/* ================================================
-   TEXTO DE ESTADO (MENSAJES)
-   ================================================ */
+/* TEXTO DE ESTADO*/
 
 /* Mensaje de estado de la cámara */
 #cameraStatus {
@@ -437,11 +415,9 @@ p strong {
     margin-bottom: 16px;
 }
 
-/* ================================================
-   ESTILOS DEL MODAL
-   ================================================ */
+/* CONTENEDOR EMERGENTE */
 
-/* Contenedor del modal */
+/* Contenedor emergente */
 .modal-content {
     border: none;
     border-radius: var(--md-border-radius);
@@ -449,7 +425,7 @@ p strong {
     background: var(--md-surface);
 }
 
-/* Encabezado del modal */
+/* Encabezado del contenedor */
 .modal-header {
     border-bottom: 1px solid var(--md-outline);
     padding: 24px;
@@ -460,12 +436,12 @@ p strong {
     color: #e2e8f0;
 }
 
-/* Cuerpo del modal */
+/* Cuerpo del contenedor */
 .modal-body {
     padding: 24px;
 }
 
-/* Texto mostrando datos (formato monoespaciado) */
+/* Texto mostrando datos */
 #modalDataText {
     font-size: 13px;
     line-height: 20px;
@@ -479,16 +455,14 @@ p strong {
     font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
 }
 
-/* Pie del modal (botones) */
+/* Pie del contenedor emergente */
 .modal-footer {
     border-top: 1px solid var(--md-outline);
     padding: 16px 24px;
     background: #334155;
 }
 
-/* ================================================
-   DISEÑO RESPONSIVO (MÓVILES Y TABLETS)
-   ================================================ */
+/* DISEÑO RESPONSIVO */
 
 /* Dispositivos de 576px o menores */
 @media (max-width: 576px) {
@@ -540,7 +514,7 @@ p strong {
     }
 }
 
-/* Dispositivos muy pequeños (360px o menores) */
+/* Dispositivos pequeños */
 @media (max-width: 360px) {
     .app-wrapper {
         padding: 12px 8px;

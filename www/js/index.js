@@ -1,7 +1,3 @@
-/* ================================================
-   INICIALIZACIÓN Y CONFIGURACIÓN
-   ================================================ */
-
 var estadoApp = {
     modalidad: null,
     flujoCamara: null,
@@ -71,9 +67,7 @@ function crearOndulacion(e, element) {
     setTimeout(function() { ripple.remove(); }, 600);
 }
 
-/* ================================================
-   VÍNCULOS DE EVENTOS
-   ================================================ */
+/*VÍNCULOS DE EVENTOS*/
 
 /* Conectar botones y campos con sus acciones */
 function vincularEventos() {
@@ -84,7 +78,6 @@ function vincularEventos() {
         'btnAlternarPassword': alternarVisibilidadContraseña,
         'btnTomarFoto': tomarFoto,
         'btnSalirCamara': function() { detenerWebcam(); mostrarActividad('activity1'); },
-        'archivoCamera': alSeleccionarArchivoFallback,
         'btnModalAceptar': manejarAceptarModal,
         'btnModalCancelar': manejarCancelarModal
     };
@@ -139,9 +132,7 @@ function validarCampoTiempoReal(fieldId) {
     establecerValidacionCampo(fieldId, isValid);
 }
 
-/* ================================================
-   NAVEGACIÓN ENTRE PANTALLAS
-   ================================================ */
+/*NAVEGACIÓN ENTRE PANTALLAS*/
 
 /* Cambiar entre activity1, activity2 y activity3 */
 function mostrarActividad(activityId) {
@@ -163,9 +154,7 @@ function mostrarActividad(activityId) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ================================================
-   MANEJO DE MODALES Y FORMULARIOS
-   ================================================ */
+/*FORMULARIO*/
 
 /* Procesar acciones del formulario (continuar o salir) */
 function manejarAccionFormulario(action) {
@@ -213,9 +202,7 @@ function manejarCancelarModal() {
     estadoApp.datosFormularioPendiente = null;
 }
 
-/* ================================================
-   OBTENCIÓN Y MANIPULACIÓN DE DATOS
-   ================================================ */
+/* OBTENCIÓN Y MODIFICACIÓN DE DATOS*/
 
 /* Actualizar datos mostrados en Activity1 */
 function actualizarPantallaActividad1() {
@@ -277,9 +264,7 @@ function mostrarModalDatos(data) {
     estadoApp.modalidad.show();
 }
 
-/* ================================================
-   VALIDACIÓN DE FORMULARIOS
-   ================================================ */
+/* VALIDACIÓN DE FORMULARIOS*/
 
 /* Validar todos los campos del formulario */
 function validarFormulario() {
@@ -422,11 +407,9 @@ function contieneSecuenciaComun(str) {
     var lowerStr = str.toLowerCase();
     return commonSequences.some(seq => lowerStr.includes(seq));
 }
-/* ================================================
-   FUNCIONES DE CÁMARA
-   ================================================ */
+/* FUNCION DE CÁMARA */
 
-/* Iniciar captura de foto (Cordova o fallback web) */
+/* Iniciar captura de foto (Cordova o web) */
 function tomarFoto() {
     if (navigator.camera) {
         navigator.camera.getPicture(alExitoFoto, alErrorFoto, {
@@ -452,7 +435,7 @@ function tomarFoto() {
         return;
     }
 
-    document.getElementById('archivoCamera').click();
+    document.getElementById('estadoCamara').textContent = 'No hay cámara disponible en este dispositivo.';
 }
 
 /* Abrir cámara web en el navegador */
@@ -468,8 +451,7 @@ function iniciarWebcam() {
             status.textContent = 'Cámara de PC activa. Presiona Foto nuevamente para capturar.';
         })
         .catch(function () {
-            status.textContent = 'No se pudo abrir la cámara de la PC. Se abrirá el selector de archivos.';
-            document.getElementById('archivoCamera').click();
+            status.textContent = 'No hay cámara disponible en este dispositivo.';
         });
 }
 
@@ -546,20 +528,7 @@ function alErrorFoto(message) {
     document.getElementById('estadoCamara').textContent = 'No se pudo tomar la foto: ' + message;
 }
 
-/* Procesar archivo seleccionado como alternativa a cámara */
-function alSeleccionarArchivoFallback(event) {
-    var file = event.target.files && event.target.files[0];
-    if (!file) {
-        return;
-    }
 
-    var reader = new FileReader();
-    reader.onload = function (loadEvent) {
-        var dataUrl = loadEvent.target.result;
-        guardarYMostrarFoto(dataUrl);
-    };
-    reader.readAsDataURL(file);
-}
 
 /* Guardar foto en localStorage y mostrarla en Activity3 */
 function guardarYMostrarFoto(dataUrl) {
